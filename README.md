@@ -2,6 +2,10 @@
 
 English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
+[![Download for Mac](assets/download-en.svg)](https://github.com/Tsubasa0907/ReadHop/releases/download/v0.2.0/ReadHop-0.2.0-mac-arm64.zip)
+
+**Apple silicon (arm64)** · [Version 0.2.0](https://github.com/Tsubasa0907/ReadHop/releases/tag/v0.2.0). Unzip the download, move **即读.app** to **Applications**, and open it. No build tools needed.
+
 Drop a book on your Mac. Read it on your Kindle.
 
 ReadHop is a macOS menu bar app for USB transfers. Open the app, connect

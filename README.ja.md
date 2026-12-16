@@ -2,6 +2,10 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · 日本語
 
+[![Mac 版をダウンロード](assets/download-ja.svg)](https://github.com/Tsubasa0907/ReadHop/releases/download/v0.2.0/ReadHop-0.2.0-mac-arm64.zip)
+
+**Apple シリコン搭載 Mac（arm64）向け** · [バージョン 0.2.0](https://github.com/Tsubasa0907/ReadHop/releases/tag/v0.2.0)。ZIP を展開し、**即读.app** を「アプリケーション」に移動して開きます。ビルドは不要です。
+
 Mac で ReadHop を開き、データ通信対応の USB ケーブルで Kindle を接続します。
 電子書籍を **1 冊ずつ** ウィンドウにドロップするか、「または本を選択」をクリックしてください。
 `documents` フォルダを自動で見つけ、転送後に SHA-256 でファイルを照合します。

@@ -2,6 +2,10 @@
 
 [English](README.md) · 简体中文 · [日本語](README.ja.md)
 
+[![下载 Mac 版](assets/download-zh.svg)](https://github.com/Tsubasa0907/ReadHop/releases/download/v0.2.0/ReadHop-0.2.0-mac-arm64.zip)
+
+**适用于 Apple 芯片 Mac（arm64）** · [版本 0.2.0](https://github.com/Tsubasa0907/ReadHop/releases/tag/v0.2.0)。解压后，把 **即读.app** 拖进「应用程序」并打开，无需编译。
+
 打开即读，用数据线连接 Kindle，把**一本电子书**拖进窗口，或点「或选择一本书」。
 即读会自动找到 `documents` 文件夹，写入后校验 SHA-256。点「安全弹出」，看到成功提示后再拔线。
 
