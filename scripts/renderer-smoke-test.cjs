@@ -39,7 +39,8 @@ async function evaluate(target, expression) {
         if (message.id !== 1) return;
         clearTimeout(timer);
         if (message.result?.exceptionDetails) {
-          reject(new Error(message.result.exceptionDetails.text));
+          const { exception, text } = message.result.exceptionDetails;
+          reject(new Error(exception?.description || text));
         } else {
           resolve(message.result.result.value);
         }
@@ -58,14 +59,12 @@ async function evaluate(target, expression) {
 async function main() {
   const target = await waitForTarget();
   const deadline = Date.now() + 10_000;
+  const ready = 'document.documentElement?.dataset.jiduReady === "true" && Boolean(lastState)';
   while (Date.now() < deadline) {
-    if (await evaluate(target, 'document.documentElement.dataset.jiduReady === "true"')) break;
+    if (await evaluate(target, ready)) break;
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
-  assert.equal(
-    await evaluate(target, 'document.documentElement.dataset.jiduReady === "true"'),
-    true,
-  );
+  assert.equal(await evaluate(target, ready), true);
 
   const snapshot = await evaluate(
     target,
@@ -131,6 +130,38 @@ async function main() {
       stored: "en",
     },
   });
+
+  const formatErrors = await evaluate(
+    target,
+    `(() => {
+      const original = lastState;
+      const locale = currentLocale;
+      const results = [];
+      for (const lang of ["zh", "ja", "en"]) {
+        setLocale(lang, { persist: false, notify: false });
+        for (const channel of ["direct", "mac-app-store"]) {
+          render({
+            ...original,
+            pendingBook: "Waiting.mobi",
+            activity: { phase: "error", code: "UNSUPPORTED_FORMAT", messageKey: "error.UNSUPPORTED_FORMAT" },
+            distribution: { channel, supportedExtensions: ["mobi", "azw3", "pdf"] }
+          });
+          results.push({ channel, message: activityMessage.textContent, accept: fileInput.accept, waiting: dropCopy.textContent });
+        }
+      }
+      setLocale(locale, { persist: false, notify: false });
+      render(original);
+      return results;
+    })()`,
+  );
+  assert.equal(formatErrors.length, 6);
+  for (const { channel, message, accept, waiting } of formatErrors) {
+    assert.equal(accept, ".mobi,.azw3,.pdf");
+    assert.match(waiting, /Waiting\.mobi/);
+    assert.match(message, /MOBI.*AZW3.*PDF/);
+    if (channel === "direct") assert.match(message, /Calibre/);
+    else assert.doesNotMatch(message, /Calibre|EPUB/);
+  }
 
   const ejected = await evaluate(
     target,

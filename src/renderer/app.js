@@ -54,7 +54,13 @@ function handleFile(file) {
   fileInput.value = "";
 }
 
-function activityMessageText(activity) {
+function availableFormats(distribution) {
+  if (distribution.channel === "mac-app-store") return t("supportedFormatsAppStore");
+  return t(distribution.supportedExtensions.includes("epub") ? "supportedFormats" : "formatsWithoutCalibre");
+}
+
+function activityMessageText(activity, distribution) {
+  if (activity.code === "UNSUPPORTED_FORMAT") return availableFormats(distribution);
   if (activity.messageKey) {
     return t(activity.messageKey, activity.variables);
   }
@@ -68,7 +74,7 @@ function activityTitleText(activity, fallbackKey) {
   return activity.title || t(fallbackKey);
 }
 
-function renderActivity(activity, hasDevice) {
+function renderActivity(activity, hasDevice, distribution) {
   const phase = activity?.phase || "idle";
   const shouldShow = phase !== "idle";
   activityCard.hidden = !shouldShow;
@@ -98,7 +104,7 @@ function renderActivity(activity, hasDevice) {
     activityTitle.textContent = activityTitleText(activity, "activity.done");
   }
 
-  activityMessage.textContent = activityMessageText(activity);
+  activityMessage.textContent = activityMessageText(activity, distribution);
   if ((phase === "done" || phase === "duplicate") && hasDevice) {
     ejectButton.hidden = false;
   }
@@ -107,7 +113,6 @@ function renderActivity(activity, hasDevice) {
 function render(state) {
   lastState = state;
   const hasDevice = Boolean(state.device);
-  const isMacAppStore = state.distribution?.channel === "mac-app-store";
 
   deviceRow.classList.toggle("connected", hasDevice);
   deviceLabel.textContent = hasDevice
@@ -117,18 +122,16 @@ function render(state) {
   dropZone.classList.toggle("processing", state.busy);
   dropZone.setAttribute("aria-disabled", String(Boolean(state.busy)));
   dropTitle.textContent = state.busy ? t("drop.processing") : t("dropTitle");
-  const formats = isMacAppStore ? "supportedFormatsAppStore" :
-    state.distribution.supportedExtensions.includes("epub") ? "supportedFormats" : "formatsWithoutCalibre";
   dropCopy.textContent = state.pendingBook
     ? t("drop.waiting", { book: state.pendingBook })
-    : t(formats);
+    : availableFormats(state.distribution);
   fileButton.disabled = Boolean(state.busy);
   fileInput.disabled = Boolean(state.busy);
   fileInput.accept = (state.distribution?.supportedExtensions || [])
     .map((extension) => `.${extension}`)
     .join(",");
 
-  renderActivity(state.activity, hasDevice);
+  renderActivity(state.activity, hasDevice, state.distribution);
 }
 
 for (const eventName of ["dragenter", "dragover"]) {
