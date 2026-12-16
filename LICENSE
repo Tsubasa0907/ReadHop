@@ -1,0 +1,20 @@
+ReadHop (即读) - Source-Available Notice
+Copyright (c) 2026 ReadHop copyright holder. All rights reserved except as stated below.
+
+You may view this source, make a local copy, and build and run the unmodified
+software for your personal use. Keep this notice with your copy.
+
+You must obtain the copyright holder's prior written permission before
+modifying the software or creating derivative works, including changes to
+your own copy. Redistribution of source or binaries is not authorized without
+prior written permission. To propose a change, open an issue in the original
+repository describing the proposal and wait for written approval from the
+owner before implementing it. Silence is not approval.
+
+This notice does not limit rights granted under the GitHub Terms of Service
+(including viewing and forking on GitHub), rights under applicable law, or
+the separate licenses of third-party components. A fork does not by itself
+grant permission to modify the software. This is not an open-source license.
+
+The software is provided as is, without warranties, to the extent permitted
+by applicable law.

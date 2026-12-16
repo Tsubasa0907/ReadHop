@@ -1,0 +1,93 @@
+{
+  "name": "jidu-mac",
+  "version": "0.2.0",
+  "private": true,
+  "readhopMode": "local-only",
+  "author": "Jidu",
+  "description": "Transfer ebooks from a Mac to a Kindle over USB.",
+  "main": "src/main.cjs",
+  "scripts": {
+    "dev": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "test:device": "node scripts/device-smoke-test.cjs",
+    "package:mac": "npm run package:release:arm64 && npm run package:release:x64",
+    "package:arm64": "npm run package:release:arm64",
+    "package:x64": "npm run package:release:x64",
+    "package:release:arm64": "npm run build:native-helpers:release && bash scripts/release-mac.sh arm64",
+    "package:release:x64": "npm run build:native-helpers:release && bash scripts/release-mac.sh x64",
+    "package:dev:mac": "npm run package:dev:arm64 && npm run package:dev:x64",
+    "package:dev:arm64": "npm run build:native-helpers:dev && electron-builder --config electron-builder.dev.cjs --mac dir --arm64 --publish never && bash scripts/adhoc-sign-and-zip.sh arm64 && bash scripts/verify-dev-build.sh dist/Jidu-mac-arm64-dev.zip arm64",
+    "package:dev:x64": "npm run build:native-helpers:dev && electron-builder --config electron-builder.dev.cjs --mac dir --x64 --publish never && bash scripts/adhoc-sign-and-zip.sh x64 && bash scripts/verify-dev-build.sh dist/Jidu-mac-x64-dev.zip x64",
+    "build:native-helpers:dev": "bash scripts/build-mas-helper.sh dev",
+    "build:native-helpers:release": "bash scripts/build-mas-helper.sh release",
+    "build:mas-helper": "npm run build:native-helpers:release",
+    "package:mas:dev": "npm run build:native-helpers:release && bash scripts/mas-preflight.sh dev && electron-builder --config electron-builder.mas.cjs --mac mas-dev --arm64 --publish never",
+    "package:mas": "npm run build:native-helpers:release && bash scripts/mas-preflight.sh release && electron-builder --config electron-builder.mas.cjs --mac mas --universal --publish never"
+  },
+  "devDependencies": {
+    "@electron/fuses": "^2.1.3",
+    "electron": "^43.4.1",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.jidu.reader",
+    "productName": "即读",
+    "artifactName": "Jidu-mac-${arch}.${ext}",
+    "forceCodeSigning": true,
+    "asar": true,
+    "compression": "maximum",
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "loadBrowserProcessSpecificV8Snapshot": false,
+      "grantFileProtocolExtraPrivileges": true
+    },
+    "extraResources": [
+      {
+        "from": "build/bin/readhop-copy",
+        "to": "readhop-copy"
+      },
+      {
+        "from": "build/bin/readhop-eject",
+        "to": "readhop-eject"
+      }
+    ],
+    "files": [
+      "src/main.cjs",
+      "src/core.cjs",
+      "src/device.cjs",
+      "src/mas-kindle-access.cjs",
+      "src/copy-helper.cjs",
+      "src/preload.cjs",
+      "src/renderer/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "icon": "assets/icon.png",
+      "hardenedRuntime": true,
+      "notarize": true,
+      "binaries": [
+        "Contents/Resources/readhop-copy",
+        "Contents/Resources/readhop-eject"
+      ],
+      "electronLanguages": [
+        "en",
+        "ja",
+        "zh_CN"
+      ],
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "universal"
+          ]
+        }
+      ]
+    }
+  }
+}

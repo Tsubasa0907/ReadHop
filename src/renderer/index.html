@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>即读</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="window-drag-region" aria-hidden="true"></div>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow" data-i18n="brandEyebrow">READHOP FOR KINDLE</p>
+          <h1 data-i18n="brandName">即读</h1>
+        </div>
+        <button
+          class="icon-button"
+          id="quit-button"
+          type="button"
+          aria-label="退出即读"
+          data-i18n-aria="quitAria"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </header>
+
+      <section class="device-row" aria-live="polite">
+        <span class="device-dot"></span>
+        <span id="device-label" data-i18n="searching">正在寻找 Kindle…</span>
+      </section>
+
+      <section class="drop-zone" id="drop-zone">
+        <div class="book-mark" aria-hidden="true"><span></span></div>
+        <h2 id="drop-title" data-i18n="dropTitle">把电子书拖到这里</h2>
+        <p id="drop-copy" data-i18n="supportedFormats">
+          支持 EPUB、MOBI、AZW3 和 PDF
+        </p>
+        <button
+          class="file-button"
+          id="file-button"
+          type="button"
+          data-i18n="chooseBook"
+        >
+          或选择一本书
+        </button>
+        <input id="file-input" type="file" accept=".epub,.mobi,.azw3,.pdf" />
+      </section>
+
+      <section class="activity-card" id="activity-card" hidden>
+        <div class="activity-icon" aria-hidden="true"></div>
+        <div class="activity-copy">
+          <strong id="activity-title"></strong>
+          <span id="activity-message"></span>
+        </div>
+        <button
+          class="text-button"
+          id="eject-button"
+          type="button"
+          hidden
+          data-i18n="safeEject"
+        >
+          安全弹出
+        </button>
+      </section>
+
+      <footer class="app-footer">
+        <span data-i18n="privacy">文件只在你的 Mac 和 Kindle 之间传输</span>
+        <select
+          id="language-select"
+          aria-label="选择语言"
+          data-i18n-aria="languageLabel"
+        >
+          <option value="zh">中</option>
+          <option value="ja">日</option>
+          <option value="en">EN</option>
+        </select>
+      </footer>
+    </main>
+
+    <script src="./i18n.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
